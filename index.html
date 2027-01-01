@@ -1,37 +1,107 @@
-✦ CreatorFlow AI
-Your AI Video Studio 🎬
-Create cinematic videos from your imagination.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>CreatorFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#15182a;border-bottom:1px solid #30354b;color:#b69aff;font-size:23px;font-weight:700}
+main{max-width:760px;margin:auto;padding:20px 16px 50px}
+h1{font-size:27px;margin-bottom:8px}
+.sub,small{color:#aab0c0;line-height:1.5}
+.card{background:#171c30;border:1px solid #343b55;border-radius:15px;padding:18px;margin:20px 0}
+textarea,select{width:100%;padding:14px;margin:10px 0 17px;background:#090e1c;color:#fff;border:1px solid #45506c;border-radius:9px;font-size:15px}
+textarea{height:125px;resize:vertical}
+button{background:#8055ee;color:#fff;border:0;border-radius:9px;padding:14px;font-weight:700;cursor:pointer}
+.create{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:#202943;text-align:left;min-height:112px}
+.tool b{display:block;margin:9px 0}
+#message{color:#c2a5ff;margin-top:14px;line-height:1.5}
+.project{padding:12px;background:#252d45;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
+.note{font-size:12px;color:#929bb0;line-height:1.5}
+@media(min-width:600px){main{padding-top:30px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>✦ CreatorFlow AI</header>
+<main>
+<h1>Your AI Video Studio 🎬</h1>
+<p class="sub">Plan cinematic videos, stories, characters and edits in one creative workspace.</p>
 
-✨ Create a video
-Describe your video here...
+<section class="card">
+<h3>✨ Create a video project</h3>
+<textarea id="prompt" placeholder="Describe your video idea..."></textarea>
+<label for="format" class="sub">Video format</label>
+<select id="format">
+<option>Vertical 9:16 — YouTube Shorts</option>
+<option>Landscape 16:9 — YouTube</option>
+<option>Square 1:1</option>
+</select>
+<label for="mode" class="sub">Creation mode</label>
+<select id="mode">
+<option>Text to video</option>
+<option>Image to video</option>
+<option>Multi-scene story</option>
+</select>
+<button class="create" id="createBtn">✦ Create project</button>
+<div id="message" role="status"></div>
+<p class="note">This starter version saves project ideas in this browser. AI video generation is not connected yet.</p>
+</section>
 
-Video format
+<h3>🎨 Creative tools</h3>
+<div class="grid">
+<button class="tool" data-tool="Text to video">🎥<b>Text to video</b><small>Turn prompts into video concepts.</small></button>
+<button class="tool" data-tool="Image to video">🖼️<b>Image to video</b><small>Plan animations from pictures.</small></button>
+<button class="tool" data-tool="Story generator">📖<b>Story generator</b><small>Plan connected scenes.</small></button>
+<button class="tool" data-tool="Character creator">🦸<b>Character creator</b><small>Design character references.</small></button>
+<button class="tool" data-tool="AI voice studio">🎙️<b>AI voice studio</b><small>Plan narration and dialogue.</small></button>
+<button class="tool" data-tool="Video editor">✂️<b>Video editor</b><small>Plan edits and scene order.</small></button>
+</div>
 
+<section class="card">
+<h3>📁 My projects</h3>
+<div id="projects">No projects saved yet.</div>
+</section>
+</main>
+<script>
+const promptBox=document.getElementById('prompt');
+const message=document.getElementById('message');
+const projectsBox=document.getElementById('projects');
+function loadProjects(){
+  let items=[];
+  try{items=JSON.parse(localStorage.getItem('creatorflow-projects')||'[]')}catch(e){}
+  projectsBox.textContent='';
+  if(!items.length){projectsBox.textContent='No projects saved yet.';return;}
+  items.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='project';
+    div.textContent=item;
+    projectsBox.appendChild(div);
+  });
+}
+document.getElementById('createBtn').addEventListener('click',()=>{
+  const idea=promptBox.value.trim();
+  if(!idea){message.textContent='Please describe your video idea first.';return;}
+  const item=idea+' | '+document.getElementById('format').value+' | '+document.getElementById('mode').value;
+  let items=[];
+  try{items=JSON.parse(localStorage.getItem('creatorflow-projects')||'[]')}catch(e){}
+  items.unshift(item);
+  try{localStorage.setItem('creatorflow-projects',JSON.stringify(items));message.textContent='Project idea saved on this device.';}
+  catch(e){message.textContent='Project prepared, but browser storage is unavailable.';}
+  loadProjects();
+});
+document.querySelectorAll('[data-tool]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    message.textContent=button.dataset.tool+' workspace selected. Its AI service will be connected in a later development step.';
+    promptBox.focus();
+  });
+});
+loadProjects();
+</script>
+</body>
+</html>
 
-Vertical 9:16 - YouTube Shorts
-Creation mode
-
-
-Text to video
- ✦ Start creating
-Your creative tools
-🎥
-Text to video
-Generate video from text
-🖼️
-Image to video
-Animate pictures
-📖
-Story generator
-Build connected scenes
-🦸
-Character creator
-Design characters
-🎙️
-AI voice studio
-Create narration
-✂️
-Video editor
-Edit your scenes
-📁 My projects
-No projects yet.
